@@ -341,7 +341,7 @@ def xcorr_log(t,f,Sxx,tvec,fvec,BlueKernel,plotflag=True,scale_func=defaultScale
         ax1.set_ylim(ylim)
         ax1.set_ylabel('Frequency [Hz]')
         #ax1.set_xticks([])
-        #ax1.set_xlabel('Time [seconds]')
+        ax1.set_xlabel('Time [seconds]')
         fig.tight_layout()
         plt.show()
         #plt.clf()

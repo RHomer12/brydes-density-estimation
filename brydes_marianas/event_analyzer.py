@@ -6,13 +6,13 @@ Created on Tue Jan 28 14:15:18 2020
 @author: wader
 """
 
-import whaletracks.common.constants as cn
+import common.constants as cn
 import pandas as pd
 import scipy.signal as sig
 import matplotlib.pyplot as plt
 import numpy as np
 from obspy import UTCDateTime
-from whaletracks.common import util
+from common import util
 import math
 
 #b-call dur=5, rel_height=.7 and prominence=.5 wlen=60 seconds

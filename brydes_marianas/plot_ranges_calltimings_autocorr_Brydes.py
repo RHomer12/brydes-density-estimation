@@ -2,12 +2,12 @@
 
 import sys
 
-sys.path.append('/Users/rhilmo/Documents/GitHub/whaletracks/') 
+sys.path.append('/Users/ryan.homer/Documents/GitHub/multipath_ranging/') 
 
 import pandas as pd
 import matplotlib.pyplot as plt
 import pickle
-from whaletracks.common.util import datetimeToEpoch
+from common.util import datetimeToEpoch
 from obspy import UTCDateTime
 import numpy as np
 import math
@@ -19,6 +19,8 @@ from matplotlib.dates import DateFormatter
 VER_FLAG=False
 BELLHOP=True
 REFLECTIVITY=False
+
+station = 'B09'
 
 if BELLHOP == False:
 
@@ -55,7 +57,7 @@ if BELLHOP == False:
 
 if BELLHOP == True:
     #df_bellhop=pd.read_csv('Marianas_bellhop_arrivals_40km.csv')
-    df_bellhop=pd.read_csv('bellhop/Marianas_ray_B19.csv')
+    df_bellhop=pd.read_csv('bellhop/Marianas_ray_'+station+'.csv')
     distance=df_bellhop['interp_r']
     t0=df_bellhop['interp_d']
     t1=df_bellhop['interp_mp1']
@@ -81,7 +83,7 @@ if BELLHOP == True:
 t1=0
 #df1=pd.read_csv('AKtest_stack_win0_2_auto.csv')  
 #df1=pd.read_csv('AKtest_stack_win0_5_10min.csv')  
-df_calls=pd.read_csv('B19_mp_Brydes_20min.csv')
+df_calls=pd.read_csv(station+'_mp_Brydes_Year_LongCall.csv')
 df_calls['peak_time']=pd.to_datetime(df_calls['peak_time'])
 calltimes=df_calls['peak_time'].unique()
 
@@ -174,7 +176,7 @@ for row in range(len(df1)):
 #import pdb; pdb.set_trace()
 
 t1=0
-df1=pd.read_csv('auto_B19_mp_Brydes_20min.csv')  
+df1=pd.read_csv('auto_'+station+'_mp_Brydes_Year_LongCall.csv')  
 #df1=pd.read_csv('AKtest_stack_win0_2.csv')  
 #minep=min(df1['peak_epoch'])
 maxminute=(max(df1['epoch'])-min(df1['epoch']))/60
@@ -312,6 +314,6 @@ date_form = DateFormatter("%m/%d %H%M")
 ax.xaxis.set_major_formatter(date_form)
 plt.show()
 
-import pdb; pdb.set_trace()
-saveranges.to_csv('Marianas_auto_B19_v2.csv', index=False)
+#import pdb; pdb.set_trace()
+saveranges.to_csv('Marianas_auto_'+station+'_v2.csv', index=False)
 

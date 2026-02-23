@@ -9,7 +9,7 @@ This code detects Brydes whale calls and detects multipaths via autocorrelation 
 """
 import sys
 
-sys.path.append('/Users/rhilmo/Documents/GitHub/multipath_ranging/')
+sys.path.append('/Users/ryan.homer/Documents/GitHub/multipath_ranging/')
 
 import pickle
 import math
@@ -40,7 +40,7 @@ CLIENT_CODE = 'IRIS'
 CHUNK_FILE = "test.csv"
 DET_PATH="test.csv"
 network="XF" #Network name "OO" for OOI, "7D" for Cascadia, "XF" for PuertoRico, "XO" for alaska, "YO" for ENAM, "9A" for Hawaii, "ZZ" for puerto rico
-station= "B19" #"LD41" # "B19" for PuertoRico station #Specific station, or '*' for all available stations "X06" for ENAM, "LOSW" for Hawaii, "XABV" for puerto rico
+station= "B01" #"LD41" # "B19" for PuertoRico station #Specific station, or '*' for all available stations "X06" for ENAM, "LOSW" for Hawaii, "XABV" for puerto rico
 location='*'  # '*' for all available locations
 channel= 'HHZ' #Choose channels,  you'll want 'BHZ,HHZ' for Cascadia 'ELZ' for hawaii
   
@@ -55,14 +55,14 @@ channel= 'HHZ' #Choose channels,  you'll want 'BHZ,HHZ' for Cascadia 'ELZ' for h
 #DUR = .8  # average duration
 
 ######Brydes pulse kernel parameters WD50##############
-F0 = 37 #average start frequency
-F1 = 33 #average end frequency
+F0 = 38.287 #average start frequency
+F1 = 30.124 #average end frequency
 BDWDTH = 2 # average bandwidth
-DUR = 3 #average duration
+DUR = 3.589 #average duration
 
 
-STARTTIME = ("2012-02-03T00:00:00.000")  # oops
-ENDTIME = ("2013-02-05T00:00:00.000")
+STARTTIME = ("2012-03-10T11:00:00.000")  
+ENDTIME = ("2012-12-30T23:30:00.000")
 
 # Download timeseries length
 DAY_LENGTH = 60*60*12  # How long of a chunk to download at a time in seconds
@@ -176,7 +176,7 @@ def main(STARTTIME, ENDTIME,
             snr_calllength = 1
             snr_freqwidth = 3
             # Event metrics
-            prominence = 1000  # 4 #.2 #.5 #min threshold   .1 for 0.3 second window
+            prominence = 1500  # 4 #.2 #.5 #min threshold   .1 for 0.3 second window
             event_dur = .1  # minimum width of detection
             distance = 16  # minimum distance between detections
             rel_height = .5
@@ -200,7 +200,7 @@ def main(STARTTIME, ENDTIME,
 
             # Run detection using built kernel and spectrogram
             [times, values] = detect.xcorr(
-                t, f_sub, Sxx_sub, tvec, fvec, BlueKernel, plotflag=True, ylim=freqlim)
+                t, f_sub, Sxx_sub, tvec, fvec, BlueKernel, plotflag=False, ylim=freqlim)
 
             # Pick detections using EventAnalyzer class
             analyzer_j = EventAnalyzer(times, values, utcstart_chunk - .5*CHUNK_LENGTH, dur=event_dur,
@@ -504,7 +504,7 @@ for site_ind in range(0,7): #range(13,len(sta_table['Sites'])):
     dt_down = max_diff + 0.2 #sets MP search window based on maximum difference between multipaths + a small buffer
     dt_up=2
 
-    CHUNK_FILE = station+'_mp_Brydes_TEST.csv'  #file name changes depending on station
+    CHUNK_FILE = station+'DELTEME_mp_Brydes_Year_LongCall.csv'  #file name changes depending on station
     DET_PATH = CHUNK_FILE
     STARTTIME = sta_table['startdate'][site_ind] #sets start date based on Station Info csv
     ENDTIME = sta_table['enddate'][site_ind] #sets end date based on Station Info csv
